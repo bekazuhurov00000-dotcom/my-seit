@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Моя группа</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+}
+
+/* HEADER */
+header {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* NAV */
+nav {
+    background-color: #2563eb;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: white;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* SECTIONS */
+section {
+    padding: 40px;
+}
+
+/* BANNER */
+.banner {
+    background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.banner h2, .banner p {
+    position: relative;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    padding: 20px;
+    margin: 10px 0;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* BUTTON */
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1e40af;
+    transform: scale(1.05);
+}
+
+/* INPUT */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+/* LINK */
+a.link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+/* ANIMATION */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Группа 24-21</h1>
+    <p>Алматинский технологический университет (АТУ)</p>
+</header>
+
+<nav>
+    <a href="#home">Главная</a>
+    <a href="#about">О группе</a>
+    <a href="#students">Студенты</a>
+    <a href="#contact">Контакты</a>
+</nav>
+
+<section id="home" class="banner">
+    <h2>Добро пожаловать!</h2>
+    <p>Мы — студенческая группа 24-21, обучающаяся по специальности информационные системы.</p>
+</section>
+
+<section id="about" class="fade-in">
+    <h2>О группе</h2>
+    <div class="card">
+        <p><b>Специальность:</b> Информационные системы</p>
+        <p><b>Курс:</b> 2 курс</p>
+        <p><b>Учебный год:</b> 2025–2026</p>
+        <p><b>Руководитель:</b> Айтбаева Рахатай</p>
+    </div>
+</section>
+
+<section id="students" class="fade-in">
+    <h2>Студенты</h2>
+    <div class="card">Азам Хан Жангирхан</div>
+    <div class="card">Зухуров Бехруз</div>
+    <div class="card">Байысов Ельнур</div>
+    <div class="card">Калымбетов Атабек</div>
+    <div class="card">Мулдабекова Амина</div>
+</section>
+
+<section id="contact" class="fade-in">
+    <h2>Контакты</h2>
+
+    <div class="card">
+        <p><b>Email:</b> bekazuhurov00000@gmail.com</p>
+        <p><b>Телефон:</b> +7 707 400 69 29</p>
+        <p><b>Instagram:</b>
+            <a class="link" href="https://www.instagram.com/atu_media?igsh=aTdqcDVyNTVjNmIz" target="_blank">
+                Перейти в Instagram АТУ
+            </a>
+        </p>
+        <p><b>Telegram:</b> Telegram</p>
+    </div>
+
+    <h3>Обратная связь</h3>
+
+    <form action="https://formspree.io/f/xbdqdrbz" method="POST">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="message" placeholder="Сообщение" required></textarea>
+        <button type="submit">Отправить</button>
+    </form>
+
+</section>
+
+<footer>
+    <p>© 2026 Моя группа</p>
+</footer>
+
+<script>
+const elements = document.querySelectorAll('.fade-in');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+elements.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
